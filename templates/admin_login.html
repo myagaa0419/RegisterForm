@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Admin нэвтрэх{% endblock %}
+{% block content %}
+<section class="card login-card">
+    <span class="eyebrow">Admin Access</span>
+    <h2>Admin нэвтрэх</h2>
+    <form method="post" class="form-grid compact">
+        <div class="form-group">
+            <label for="username">Нэвтрэх нэр</label>
+            <input type="text" id="username" name="username" placeholder="admin" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Нууц үг</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Нэвтрэх</button>
+        </div>
+    </form>
+    <p class="small-note">Анхны тохиргоо: admin / admin123</p>
+</section>
+{% endblock %}

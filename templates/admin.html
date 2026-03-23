@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Admin хэсэг{% endblock %}
+{% block content %}
+<section class="card admin-card">
+    <div class="admin-header">
+        <div>
+            <span class="eyebrow">Dashboard</span>
+            <h2>Бүртгэлийн мэдээлэл</h2>
+            <p>Нийт бүртгэл: <strong>{{ rows|length }}</strong></p>
+        </div>
+        <div class="admin-actions">
+            <a class="btn-secondary" href="{{ url_for('export_excel') }}">Excel татах</a>
+            <a class="btn-ghost" href="{{ url_for('admin_logout') }}">Гарах</a>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Овог</th>
+                    <th>Нэр</th>
+                    <th>Утас</th>
+                    <th>Имэйл</th>
+                    <th>Огноо</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row['id'] }}</td>
+                    <td>{{ row['last_name'] }}</td>
+                    <td>{{ row['first_name'] }}</td>
+                    <td>{{ row['phone'] }}</td>
+                    <td>{{ row['email'] }}</td>
+                    <td>{{ row['created_at'] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">Одоогоор бүртгэл алга.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
